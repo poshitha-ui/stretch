@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stretch — Move Further, Live Looser</title>
+<meta name="description" content="Dubai's original 360° Stretching Studio. Free, expert-led stretching videos for every muscle, every body, every goal.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   0. TOKENS
+   ========================================================= */
+:root{
+  --ink:#241A3D;            /* primary dark / text-on-light headings */
+  --ink-soft:#3A2C5C;
+  --paper:#FAF8F4;           /* primary surface */
+  --paper-2:#F1ECF8;         /* soft violet-derived secondary bg */
+  --paper-3:#FFFBEA;         /* soft yellow-derived secondary bg */
+  --text:#241A3D;
+  --text-muted:rgba(36,26,61,.62);
+  --violet:#694E9A;
+  --violet-dark:#54407D;
+  --violet-tint:#B9AAD8;
+  --yellow:#FAE25B;
+  --yellow-dark:#E7C526;
+  --line: rgba(36,26,61,.13);
+  --line-lt: rgba(255,255,255,.18);
+  --radius-lg:22px;
+  --radius-md:14px;
+  --ease:cubic-bezier(.16,.8,.24,1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--paper);
+  color:var(--text);
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.display{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:.94;
+}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::selection{background:var(--violet);color:#fff;}
+.container-x{max-width:1240px;}
+
+/* Accessibility: focus-visible */
+a:focus-visible,button:focus-visible,input:focus-visible,.pill:focus-visible,.tab-btn:focus-visible{
+  outline:2.5px solid var(--violet);outline-offset:3px;border-radius:4px;
+}
+.skip-link{
+  position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.8rem 1.4rem;z-index:2000;border-radius:0 0 10px 0;
+}
+.skip-link:focus{left:0;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+}
+
+/* =========================================================
+   1. UTILITIES
+   ========================================================= */
+.text-violet{color:var(--violet)!important;}
+.text-yellow{color:var(--yellow-dark)!important;}
+.bg-ink{background:var(--ink)!important;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--violet);font-weight:500;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--violet);display:inline-block;}
+.eyebrow-onDark{color:var(--yellow)!important;}
+.eyebrow-onDark::before{background:var(--yellow);}
+
+.btn-primary-x{
+  background:var(--violet);border:2px solid var(--violet);color:#fff;
+  font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;font-weight:500;
+  padding:.85rem 1.7rem;border-radius:100px;display:inline-flex;align-items:center;gap:.55rem;
+  transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease);
+}
+.btn-primary-x i{transition:transform .3s var(--ease);}
+.btn-primary-x:hover{background:var(--violet-dark);border-color:var(--violet-dark);color:#fff;transform:translateY(-2px);}
+.btn-primary-x:hover i{transform:translate(3px,-3px);}
+
+.btn-ghost-onDark{
+  background:transparent;border:2px solid var(--line-lt);color:#fff;
+  font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;font-weight:500;
+  padding:.85rem 1.7rem;border-radius:100px;transition:.25s var(--ease);
+}
+.btn-ghost-onDark:hover{background:#fff;color:var(--ink);border-color:#fff;}
+
+.btn-ghost-ink{
+  background:transparent;border:2px solid var(--ink);color:var(--ink);
+  font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;font-weight:500;
+  padding:.85rem 1.7rem;border-radius:100px;transition:.25s var(--ease);
+}
+.btn-ghost-ink:hover{background:var(--ink);color:#fff;}
+
+.btn-yellow{
+  background:var(--yellow);border:2px solid var(--yellow);color:var(--ink);
+  font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;font-weight:600;
+  padding:.85rem 1.7rem;border-radius:100px;display:inline-flex;align-items:center;gap:.55rem;transition:.25s var(--ease);
+}
+.btn-yellow:hover{background:#fff;border-color:#fff;transform:translateY(-2px);}
+
+.link-underline{position:relative;}
+.link-underline::after{
+  content:"";position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:currentColor;transition:width .3s var(--ease);
+}
+.link-underline:hover::after{width:100%;}
+
+section{padding:112px 0;}
+.section-tight{padding:82px 0;}
+h2.display{font-size:clamp(2.3rem,4.6vw,3.9rem);color:var(--ink);}
+.section-lede{max-width:600px;color:var(--text-muted);font-size:1.05rem;line-height:1.7;}
+
+/* Reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+.reveal-stagger.in-view{transition-delay:calc(var(--d,0) * 90ms);}
+
+/* Stretch-band divider */
+.band{width:100%;height:44px;display:block;color:var(--violet);}
+.band path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-dasharray:6 3600;transition:stroke-dasharray 1.3s var(--ease);}
+.band.in-view path{stroke-dasharray:3600 0;}
+
+/* =========================================================
+   2. NAV
+   ========================================================= */
+.nav-wrap{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 0;transition:.3s var(--ease);background:rgba(36,26,61,0);}
+.nav-wrap.scrolled{background:rgba(36,26,61,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-lt);}
+.navbar-brand-x{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.7rem;color:#fff!important;letter-spacing:.02em;text-transform:uppercase;transition:letter-spacing .35s var(--ease);}
+.navbar-brand-x:hover{letter-spacing:.09em;}
+.nav-links{display:flex;align-items:center;}
+.nav-link-x{
+  position:relative;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.72)!important;margin:0 .9rem;padding:.3rem 0;transition:.2s;
+}
+.nav-link-x::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--yellow);transition:width .3s var(--ease);}
+.nav-link-x:hover{color:#fff!important;}
+.nav-link-x:hover::after,.nav-link-x.active::after{width:100%;}
+.nav-link-x.active{color:#fff!important;}
+.navbar-toggler-x{border:none;background:none;color:#fff;font-size:1.5rem;line-height:1;}
+
+/* =========================================================
+   3. HERO
+   ========================================================= */
+.hero{
+  background:var(--ink);
+  color:#fff;padding:152px 0 40px;position:relative;overflow:hidden;
+}
+.hero h1{font-size:clamp(3.2rem,8.4vw,6.6rem);color:#fff;margin-bottom:1.2rem;position:relative;z-index:2;}
+.hero h1 span{display:block;}
+.hero h1 .stretchy{display:inline-block;color:var(--ink);-webkit-text-stroke:1.5px #fff;transition:transform .45s var(--ease),letter-spacing .45s var(--ease);cursor:default;}
+.hero h1 .stretchy:hover{transform:scaleX(1.16);letter-spacing:.03em;color:var(--violet);-webkit-text-stroke:1.5px var(--violet-tint);}
+.hero-sub{font-size:1.12rem;color:rgba(255,255,255,.72);max-width:500px;line-height:1.65;position:relative;z-index:2;}
+
+/* Reusable image components (used in hero, method, gallery, instructors, cta) */
+.media-wrap{position:relative;}
+.media-frame{border-radius:var(--radius-lg);overflow:hidden;background:var(--ink-soft);}
+.media-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease);}
+.media-wrap:hover .media-frame img{transform:scale(1.045);}
+.stat-overlap{
+  position:absolute;z-index:3;background:#fff;border-radius:var(--radius-md);
+  padding:.9rem 1.15rem;box-shadow:0 20px 38px -18px rgba(20,14,36,.4);
+  display:flex;align-items:center;gap:.7rem;
+}
+.stat-overlap .n{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.55rem;color:var(--ink);line-height:1;}
+.stat-overlap .l{font-family:'IBM Plex Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);}
+.stat-overlap i{font-size:1.5rem;color:var(--violet);}
+.plate{
+  position:absolute;z-index:3;background:var(--yellow);color:var(--ink);border-radius:var(--radius-md);
+  padding:.8rem 1.1rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+  line-height:1.5;box-shadow:0 16px 30px -14px rgba(20,14,36,.35);
+}
+
+/* Trust / stat strip */
+.trust-strip{border-top:1px solid var(--line-lt);border-bottom:1px solid var(--line-lt);background:var(--ink-soft);}
+.trust-item{display:flex;align-items:center;gap:.7rem;color:rgba(255,255,255,.85);padding:22px 0;}
+.trust-item i{font-size:1.3rem;color:var(--yellow);}
+.trust-item .t-num{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.5rem;color:#fff;line-height:1;}
+.trust-item .t-lbl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+
+/* Ticker */
+.ticker-wrap{background:var(--yellow);color:var(--ink);overflow:hidden;padding:13px 0;position:relative;}
+.ticker{display:flex;white-space:nowrap;animation:scroll-left 32s linear infinite;width:max-content;}
+.ticker span{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em;padding:0 1.5rem;display:inline-flex;align-items:center;gap:1.5rem;}
+.ticker span::after{content:"✳";font-size:.95rem;opacity:.55;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-wrap:hover .ticker{animation-play-state:paused;}
+
+/* =========================================================
+   4. METHOD (tabbed split section)
+   ========================================================= */
+.method-visual{aspect-ratio:4/5;}
+
+.tab-nav{display:flex;gap:.4rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem;flex-wrap:wrap;}
+.tab-btn{
+  background:none;border:none;font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text-muted);padding:.85rem 0 .85rem;margin-right:1.6rem;position:relative;cursor:pointer;
+}
+.tab-btn::after{content:"";position:absolute;left:0;bottom:-1px;width:0;height:2px;background:var(--violet);transition:width .3s var(--ease);}
+.tab-btn.active{color:var(--ink);font-weight:600;}
+.tab-btn.active::after{width:100%;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fade-in .4s var(--ease);}
+@keyframes fade-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.tab-panel p{color:var(--text-muted);line-height:1.75;max-width:520px;}
+
+.method-steps{list-style:none;padding:0;margin:1.2rem 0 0;counter-reset:step;}
+.method-steps li{counter-increment:step;display:flex;gap:1rem;padding:.85rem 0;border-top:1px solid var(--line);}
+.method-steps li:last-child{border-bottom:1px solid var(--line);}
+.method-steps li::before{content:counter(step,decimal-leading-zero);font-family:'IBM Plex Mono',monospace;color:var(--violet);font-size:.82rem;flex:0 0 auto;padding-top:.15rem;}
+.method-steps strong{font-size:.96rem;}
+.method-steps .sub{color:var(--text-muted);font-size:.88rem;}
+
+.pill-stats{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem;}
+.pill-stat{
+  display:flex;align-items:center;gap:.6rem;border-radius:100px;padding:.6rem .5rem .6rem 1.1rem;font-size:.85rem;font-weight:600;flex:1 1 auto;min-width:190px;
+}
+.pill-stat i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex:0 0 auto;}
+.pill-stat.p1{background:var(--paper-2);color:var(--violet-dark);}
+.pill-stat.p2{background:var(--paper-3);color:#8a6d00;}
+.pill-stat.p3{background:#EFEFEF;color:var(--ink);}
+
+/* =========================================================
+   5. VALUES (editorial numbered row)
+   ========================================================= */
+.value-row{border-top:1px solid var(--line);}
+.value-item{display:flex;gap:1.6rem;padding:2.4rem 0;border-bottom:1px solid var(--line);}
+.value-item .vnum{font-family:'Big Shoulders Display',sans-serif;font-size:2.6rem;font-weight:800;color:var(--violet-tint);line-height:1;flex:0 0 90px;}
+.value-item h3{font-weight:700;font-size:1.25rem;margin-bottom:.5rem;}
+.value-item p{color:var(--text-muted);margin:0;max-width:480px;}
+.value-item:hover .vnum{color:var(--violet);transition:.3s;}
+
+/* =========================================================
+   6. GALLERY (asymmetric)
+   ========================================================= */
+.gal-tile{border-radius:var(--radius-lg);overflow:hidden;position:relative;background:var(--ink-soft);}
+.gal-tile.tall{aspect-ratio:4/5;}
+.gal-tile.short{aspect-ratio:16/9;}
+.gal-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+.gal-tile:hover img{transform:scale(1.05);}
+.gal-tile .label{position:absolute;left:0;bottom:0;right:0;padding:1.4rem;background:linear-gradient(to top, rgba(18,12,32,.78), transparent);color:#fff;z-index:2;}
+.gal-tile .label .mono{color:var(--yellow);}
+.gal-tile .label h4{font-weight:700;margin:.25rem 0 0;font-size:1.15rem;}
+
+/* =========================================================
+   7. LIBRARY (filter + grid)
+   ========================================================= */
+.filter-pills{display:flex;flex-wrap:wrap;gap:.6rem;}
+.pill{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;
+  border:2px solid var(--line);background:transparent;color:var(--ink);padding:.55rem 1.15rem;border-radius:100px;transition:.2s var(--ease);cursor:pointer;
+}
+.pill.active,.pill:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+.stretch-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);height:100%;display:flex;flex-direction:column;}
+.stretch-card:hover{transform:translateY(-6px);box-shadow:0 22px 42px -20px rgba(36,26,61,.28);border-color:transparent;}
+.stretch-thumb{aspect-ratio:5/3;position:relative;background:var(--ink-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.stretch-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+.stretch-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(18,12,32,.55), transparent 55%);z-index:1;}
+.stretch-card:hover .stretch-thumb img{transform:scale(1.06);}
+.play-btn{width:52px;height:52px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;z-index:2;transition:.3s var(--ease);box-shadow:0 8px 22px -6px rgba(105,78,154,.55);}
+.stretch-card:hover .play-btn{transform:scale(1.12);background:var(--yellow);color:var(--ink);}
+.duration-badge{position:absolute;bottom:10px;right:10px;background:rgba(36,26,61,.72);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.68rem;padding:.24rem .55rem;border-radius:6px;z-index:2;}
+.card-body-x{padding:1.25rem 1.35rem 1.4rem;flex:1;display:flex;flex-direction:column;}
+.card-body-x .tag{color:var(--violet);}
+.card-body-x h3{font-family:'Inter',sans-serif;font-weight:700;font-size:1.03rem;margin:.4rem 0 .5rem;line-height:1.35;}
+.card-body-x .meta{margin-top:auto;font-size:.8rem;color:var(--text-muted);display:flex;align-items:center;gap:.4rem;}
+
+.glossary-chip{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:.45rem 1rem;margin:.25rem;font-size:.85rem;color:var(--ink);transition:.2s var(--ease);}
+.glossary-chip:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+/* =========================================================
+   8. HORIZONTAL "BROWSE BY GOAL"
+   ========================================================= */
+.goal-scroll{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;-webkit-overflow-scrolling:touch;}
+.goal-scroll::-webkit-scrollbar{height:6px;}
+.goal-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
+.goal-card{
+  flex:0 0 auto;width:230px;scroll-snap-align:start;border-radius:var(--radius-md);border:1px solid var(--line);background:#fff;
+  padding:1.6rem;transition:.3s var(--ease);
+}
+.goal-card:hover{border-color:var(--violet);transform:translateY(-4px);}
+.goal-card i{font-size:1.6rem;color:var(--violet);}
+.goal-card h4{font-weight:700;font-size:1.02rem;margin:.9rem 0 .4rem;}
+.goal-card p{color:var(--text-muted);font-size:.86rem;margin:0;}
+.scroll-hint{display:flex;align-items:center;gap:.5rem;color:var(--text-muted);font-size:.8rem;}
+.scroll-arrow-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;transition:.2s var(--ease);cursor:pointer;}
+.scroll-arrow-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+/* =========================================================
+   9. INSTRUCTORS
+   ========================================================= */
+.avatar-stack{display:flex;}
+.avatar-stack .av{width:52px;height:52px;border-radius:50%;border:3px solid var(--paper);margin-left:-14px;display:flex;align-items:center;justify-content:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#fff;}
+.avatar-stack .av:first-child{margin-left:0;}
+.feature-row{display:flex;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);}
+.feature-row:last-child{border-bottom:1px solid var(--line);}
+.feature-row i{font-size:1.15rem;color:var(--violet);flex:0 0 auto;margin-top:.2rem;}
+.feature-row h6{margin:0 0 .15rem;}
+.feature-row p{color:var(--text-muted);margin:0;font-size:.88rem;}
+
+/* =========================================================
+   10. STUDIOS
+   ========================================================= */
+.studio-card{border:1px solid var(--line);border-radius:var(--radius-lg);padding:2.2rem;background:#fff;height:100%;transition:.3s var(--ease);}
+.studio-card:hover{border-color:var(--ink);}
+.studio-card .idx{font-family:'Big Shoulders Display',sans-serif;font-size:2.8rem;color:var(--line);font-weight:800;line-height:1;}
+
+/* =========================================================
+   11. FAQ
+   ========================================================= */
+.faq-visual{aspect-ratio:1/1;max-width:260px;border-radius:50%;overflow:hidden;position:relative;margin:0 auto;border:6px solid var(--paper-2);}
+.faq-visual img{width:100%;height:100%;object-fit:cover;}
+.faq-visual .center{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--yellow);color:var(--ink);border-radius:100px;padding:.5rem 1rem;text-align:center;box-shadow:0 10px 22px -10px rgba(20,14,36,.4);}
+.faq-visual .center .n{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.1rem;line-height:1;display:inline;}
+.faq-visual .center .l{font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;display:inline;margin-left:.35rem;}
+
+.accordion-x .accordion-item{background:transparent;border:0;border-top:1px solid var(--line);}
+.accordion-x .accordion-item:last-child{border-bottom:1px solid var(--line);}
+.accordion-x .accordion-button{background:transparent;box-shadow:none;font-family:'Inter',sans-serif;font-weight:700;font-size:1.12rem;padding:1.4rem 0;color:var(--ink);}
+.accordion-x .accordion-button:not(.collapsed){color:var(--violet);}
+.accordion-x .accordion-button::after{filter:none;transition:transform .3s var(--ease);}
+.accordion-x .accordion-body{padding:0 0 1.6rem;color:var(--text-muted);font-size:.97rem;line-height:1.7;max-width:600px;}
+
+/* =========================================================
+   12. CTA
+   ========================================================= */
+.cta-band{
+  color:#fff;border-radius:28px;padding:70px 50px;position:relative;overflow:hidden;
+  background:linear-gradient(115deg, rgba(36,26,61,.92), rgba(105,78,154,.86)), var(--ink);
+}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;mix-blend-mode:luminosity;opacity:.55;}
+.cta-band h2{color:#fff;position:relative;z-index:2;}
+.cta-band p,.cta-band .cta-inner{position:relative;z-index:2;}
+
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:80px 0 30px;}
+footer h6{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:1.1rem;}
+footer a.flink{display:block;color:rgba(255,255,255,.78);padding:.3rem 0;transition:.2s;font-size:.95rem;width:fit-content;}
+footer a.flink:hover{color:var(--yellow);padding-left:4px;}
+.social-circ{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-lt);display:flex;align-items:center;justify-content:center;color:#fff;transition:.2s var(--ease);}
+.social-circ:hover{background:var(--violet);border-color:var(--violet);}
+footer .form-control{border-radius:100px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;padding:.6rem 1.1rem;}
+footer .form-control::placeholder{color:rgba(255,255,255,.4);}
+footer .form-control:focus{background:transparent;color:#fff;border-color:var(--yellow);box-shadow:none;}
+
+@media (max-width:767px){
+  section{padding:68px 0;}
+  .hero{padding:118px 0 30px;}
+  .stat-overlap{padding:.7rem .9rem;}
+  .stat-overlap .n{font-size:1.25rem;}
+  .cta-band{padding:50px 24px;}
+  .value-item{flex-direction:column;gap:.6rem;}
+  .value-item .vnum{flex:0 0 auto;}
+}
+@media (max-width:991px){
+  .stat-overlap{left:16px!important;right:auto!important;bottom:-16px!important;}
+  .plate{right:16px!important;top:16px!important;}
+}
+</style>
+</head>
+<body>
+<a href="#find" class="skip-link">Skip to video library</a>
+
+<!-- ================= NAV ================= -->
+<nav class="nav-wrap" id="mainNav" aria-label="Primary">
+  <div class="container container-x">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="#top" class="navbar-brand-x">Stretch<span class="text-yellow">.</span></a>
+      <div class="d-none d-lg-flex nav-links" id="navLinks">
+        <a href="#method" class="nav-link-x" data-nav="method">Method</a>
+        <a href="#find" class="nav-link-x" data-nav="find">Library</a>
+        <a href="#studios" class="nav-link-x" data-nav="studios">Studios</a>
+        <a href="#faq" class="nav-link-x" data-nav="faq">FAQ</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#studios" class="btn-primary-x d-none d-md-inline-flex">Book a Class <i class="bi bi-arrow-up-right"></i></a>
+        <button class="navbar-toggler-x d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu" aria-controls="mobileNav">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end bg-ink text-white" tabindex="-1" id="mobileNav" aria-label="Mobile navigation">
+  <div class="offcanvas-header">
+    <span class="navbar-brand-x">Stretch<span class="text-yellow">.</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-3 pt-4">
+    <a href="#method" class="nav-link-x fs-6" data-bs-dismiss="offcanvas">Method</a>
+    <a href="#find" class="nav-link-x fs-6" data-bs-dismiss="offcanvas">Library</a>
+    <a href="#studios" class="nav-link-x fs-6" data-bs-dismiss="offcanvas">Studios</a>
+    <a href="#faq" class="nav-link-x fs-6" data-bs-dismiss="offcanvas">FAQ</a>
+    <a href="#studios" class="btn-primary-x justify-content-center mt-3">Book a Class <i class="bi bi-arrow-up-right"></i></a>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container container-x position-relative">
+    <div class="row align-items-start g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow eyebrow-onDark mb-3 d-inline-flex reveal in-view">Dubai's Original 360° Stretching Studio</span>
+        <h1 class="display">
+          <span>Stop living</span>
+          <span><span class="stretchy">tight.</span> Start</span>
+          <span>moving <span class="text-yellow">free.</span></span>
+        </h1>
+        <p class="hero-sub">Free, expert-led stretching videos for every muscle, every body and every goal — from
+          chronic pain relief to pre-workout mobility. Press play, and stretch it out.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4 position-relative" style="z-index:2;">
+          <a href="#find" class="btn-yellow">Browse the Library <i class="bi bi-arrow-down-right"></i></a>
+          <a href="#method" class="btn-ghost-onDark">See How It Works</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="media-wrap reveal" style="margin-bottom:28px;">
+          <div class="media-frame" style="aspect-ratio:4/5;">
+            <img src="./images/hero-instructor.png" alt="Instructor guiding a stretching session at a Stretch studio" loading="lazy">
+          </div>
+          <div class="stat-overlap" style="left:-16px;bottom:-20px;">
+            <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+            <div><div class="n">100%</div><div class="l">Free to watch</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="trust-strip mt-5">
+    <div class="container container-x">
+      <div class="row gx-4">
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-bullseye" aria-hidden="true"></i><div><div class="t-num">25+</div><div class="t-lbl">Target Areas</div></div></div></div>
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-camera-reels" aria-hidden="true"></i><div><div class="t-num">100%</div><div class="t-lbl">Free To Watch</div></div></div></div>
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-geo-alt" aria-hidden="true"></i><div><div class="t-num">2</div><div class="t-lbl">Dubai Studios</div></div></div></div>
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-people" aria-hidden="true"></i><div><div class="t-num">All</div><div class="t-lbl">Levels Welcome</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker" id="ticker">
+    <span>Lower Back</span><span>Hips</span><span>Shoulders</span><span>Hamstrings</span><span>Neck</span><span>Calves</span><span>Glutes</span><span>Wrists</span><span>Abs</span>
+    <span>Lower Back</span><span>Hips</span><span>Shoulders</span><span>Hamstrings</span><span>Neck</span><span>Calves</span><span>Glutes</span><span>Wrists</span><span>Abs</span>
+  </div>
+</div>
+
+<!-- ================= METHOD (tabbed) ================= -->
+<section id="method">
+  <div class="container container-x">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-2 reveal">
+        <div class="media-wrap">
+          <div class="media-frame method-visual">
+            <img src="./images/group-stretching.png" alt="Instructor demonstrating a guided stretch inside the 360° Studio" loading="lazy">
+          </div>
+          <div class="plate" style="top:18px;right:-14px;">360° Studio<br>Since Dubai</div>
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-1 reveal">
+        <span class="eyebrow mb-3 d-inline-flex">The Stretch Method</span>
+        <h2 class="display">One studio.<br>Every way to stretch.</h2>
+
+        <div class="tab-nav" role="tablist" aria-label="Learn about Stretch">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-approach" id="tab-approach" data-tab="approach">Our Approach</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-story" id="tab-story" data-tab="story">Our Story</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-studios" id="tab-studios" data-tab="studios">Our Studios</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-approach" role="tabpanel" aria-labelledby="tab-approach">
+          <p>Every stretching discipline, under one roof — and now, under one library.</p>
+          <ol class="method-steps">
+            <li><div><strong>Muscle Recovery</strong><div class="sub">Post-training routines that ease soreness and speed recovery.</div></div></li>
+            <li><div><strong>Chronic Pain Rehabilitation</strong><div class="sub">Gentle, targeted work for long-term relief.</div></div></li>
+            <li><div><strong>Tightness &amp; Tension Release</strong><div class="sub">For stress, poor posture and desk-bound days.</div></div></li>
+            <li><div><strong>Mobility &amp; Flexibility</strong><div class="sub">Build the range of motion your goals demand.</div></div></li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story">
+          <p>Originally launched in Dubai, our 360 Stretching Studio concept was the first of its kind — every
+            stretching discipline, under one roof. Now it lives online too, through the video library you're
+            browsing right now.</p>
+          <p>What started as a studio for people who wanted freedom of movement has grown into a full video
+            library — so anyone, anywhere, can get the same expert-led guidance for free.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-studios" role="tabpanel" aria-labelledby="tab-studios">
+          <p>Two studios in Dubai — Downtown and Marina — offer the full in-person 360° experience, guided
+            by our instructor team every day of the week.</p>
+          <a href="#studios" class="btn-ghost-ink mt-2 d-inline-block">View Locations <i class="bi bi-arrow-down-right"></i></a>
+        </div>
+
+        <div class="pill-stats">
+          <div class="pill-stat p1"><i class="bi bi-bullseye"></i> 25+ → Target Areas</div>
+          <div class="pill-stat p2"><i class="bi bi-camera-reels"></i> 100% → Free To Watch</div>
+          <div class="pill-stat p3"><i class="bi bi-geo-alt"></i> 2 → Dubai Studios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container container-x">
+  <svg class="band text-violet reveal" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,22 C150,2 250,42 400,22 C550,2 650,42 800,22 C950,2 1050,42 1200,22"/>
+  </svg>
+</div>
+
+<!-- ================= VALUES ================= -->
+<section class="section-tight" style="background:var(--paper-2);" id="values">
+  <div class="container container-x">
+    <div class="row mb-4 reveal">
+      <div class="col-lg-7">
+        <span class="eyebrow mb-3 d-inline-flex">What Makes Us Different</span>
+        <h2 class="display">Built around how your body actually moves.</h2>
+      </div>
+    </div>
+    <div class="value-row">
+      <div class="value-item reveal">
+        <div class="vnum">01</div>
+        <div><h3>Expert-Led, Always</h3><p>Every routine is guided by an instructor who knows the anatomy behind the stretch — proper form, safe alignment, real results.</p></div>
+      </div>
+      <div class="value-item reveal">
+        <div class="vnum">02</div>
+        <div><h3>Every Body Welcome</h3><p>From complete beginners to advanced practitioners, our library caters to every fitness level and every goal.</p></div>
+      </div>
+      <div class="value-item reveal">
+        <div class="vnum">03</div>
+        <div><h3>Always Free To Watch</h3><p>The full video library is free — no subscription, no catch. Flexibility shouldn't come with a price tag.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="container container-x">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-7">
+        <span class="eyebrow mb-3 d-inline-flex">Step Inside</span>
+        <h2 class="display">Inside the studio.</h2>
+        <p class="section-lede mt-3">A look at the spaces our 360° concept was built for — and the sessions
+          that keep our community moving.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="gal-tile tall">
+          <img src="./images/recovery-room.png" alt="The main studio floor at Stretch Downtown Dubai" loading="lazy">
+          <div class="label"><span class="mono">Downtown Dubai</span><h4>The Main Studio Floor</h4></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-4 h-100">
+          <div class="col-12 reveal">
+            <div class="gal-tile short">
+              <img src="./images/group-classes.png" alt="A quiet recovery room at Stretch studio" loading="lazy">
+              <div class="label"><span class="mono">Recovery</span><h4>The Recovery Room</h4></div>
+            </div>
+          </div>
+          <div class="col-12 reveal">
+            <div class="gal-tile short">
+              <img src="./images/group-stretching.png" alt="A group stretching class in session" loading="lazy">
+              <div class="label"><span class="mono">Community</span><h4>Group Classes</h4></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIBRARY ================= -->
+<section id="find" style="background:var(--paper-2);">
+  <div class="container container-x">
+    <div class="row align-items-end mb-5 reveal">
+      <div class="col-lg-7">
+        <span class="eyebrow mb-3 d-inline-flex">Video Library</span>
+        <h2 class="display">Find your stretch.</h2>
+        <p class="section-lede mt-3">Every routine is tagged by body zone and run time, so you can drop in
+          between meetings or wind down before bed — no guesswork, just press play.</p>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="filter-pills justify-content-lg-end" role="group" aria-label="Filter videos by body area">
+          <button class="pill active" data-filter="all" aria-pressed="true">All</button>
+          <button class="pill" data-filter="upper" aria-pressed="false">Upper Body</button>
+          <button class="pill" data-filter="lower" aria-pressed="false">Lower Body</button>
+          <button class="pill" data-filter="core" aria-pressed="false">Core &amp; Back</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="cardGrid">
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:0" data-cat="core">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/8qP9ozRF_ig/maxresdefault.jpg" alt="Lower back stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">8:39</span></div>
+          <div class="card-body-x"><span class="mono tag">Lower Back</span><h3>Crush Back Pain With These Effective Lower Back Stretches</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:1" data-cat="lower">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/uWnebCxRyvE/maxresdefault.jpg" alt="Hip stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">8:14</span></div>
+          <div class="card-body-x"><span class="mono tag">Hips</span><h3>Hip Stretches To Step Up Your Flexibility Game</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:2" data-cat="upper">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/dU1NdAIy6tI/maxresdefault.jpg" alt="Shoulder stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">9:28</span></div>
+          <div class="card-body-x"><span class="mono tag">Shoulders</span><h3>Best Shoulder Stretches &amp; Exercises For Impingement Relief</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:0" data-cat="lower">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/T9SRulP6634/maxresdefault.jpg" alt="Hamstring stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">5:41</span></div>
+          <div class="card-body-x"><span class="mono tag">Hamstrings</span><h3>The Best Hamstring Stretches That You Can Do At Home</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:1" data-cat="upper">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/nplcK-ZeE1k/maxresdefault.jpg" alt="Neck stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">15:26</span></div>
+          <div class="card-body-x"><span class="mono tag">Neck</span><h3>Neck Stretch Routine To Alleviate Stiffness</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:2" data-cat="core">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/gPvfZD3HJ3Y/maxresdefault.jpg" alt="Abdominal stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">6:45</span></div>
+          <div class="card-body-x"><span class="mono tag">Abs</span><h3>Sculpt &amp; Flex Your Abs With Our Abdominal Stretching Routine</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:0" data-cat="lower">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/Ui-CQWGCRmg/maxresdefault.jpg" alt="Calf stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">7:53</span></div>
+          <div class="card-body-x"><span class="mono tag">Calves</span><h3>Calf Stretches: Fix Tight Calves The Right Way</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:1" data-cat="upper">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/0IRFeifn99E/maxresdefault.jpg" alt="Upper back stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">11:26</span></div>
+          <div class="card-body-x"><span class="mono tag">Upper Back</span><h3>Flexible Upper Back: Stretches For Posture And Comfort</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 card-item reveal reveal-stagger" style="--d:2" data-cat="lower">
+        <div class="stretch-card">
+          <div class="stretch-thumb"><img src="https://i.ytimg.com/vi/S8cViVZzavI/maxresdefault.jpg" alt="Glute stretch demonstration" loading="lazy"><div class="play-btn"><i class="bi bi-play-fill"></i></div><span class="duration-badge">9:12</span></div>
+          <div class="card-body-x"><span class="mono tag">Glutes</span><h3>Glute Stretches To Help You Combat Soreness &amp; Stiffness</h3><div class="meta"><i class="bi bi-person-video3"></i> Expert-led · All levels</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 pt-4 border-top reveal" style="border-color:var(--line)!important;">
+      <p class="mono mb-3" style="color:var(--text-muted)">Full Muscle Glossary</p>
+      <div>
+        <a href="#" class="glossary-chip">Feet</a><a href="#" class="glossary-chip">Shin</a><a href="#" class="glossary-chip">Fingers</a>
+        <a href="#" class="glossary-chip">Toes</a><a href="#" class="glossary-chip">IT Band</a><a href="#" class="glossary-chip">Quads</a>
+        <a href="#" class="glossary-chip">Triceps</a><a href="#" class="glossary-chip">Knees</a><a href="#" class="glossary-chip">Wrists</a>
+        <a href="#" class="glossary-chip">Chest</a><a href="#" class="glossary-chip">Hip Flexors</a><a href="#" class="glossary-chip">Middle Back</a>
+        <a href="#" class="glossary-chip">Pelvic</a><a href="#" class="glossary-chip">Hands</a><a href="#" class="glossary-chip">Forearm</a>
+        <a href="#" class="glossary-chip">Ankles</a><a href="#" class="glossary-chip">Biceps</a><a href="#" class="glossary-chip">Obliques</a>
+        <a href="#" class="glossary-chip">Inner Thigh</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BROWSE BY GOAL ================= -->
+<section class="section-tight">
+  <div class="container container-x">
+    <div class="row align-items-end mb-4 reveal">
+      <div class="col-lg-7">
+        <span class="eyebrow mb-3 d-inline-flex">Or Browse By Goal</span>
+        <h2 class="display" style="font-size:clamp(2rem,3.6vw,3rem);">What are you stretching for?</h2>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-end align-items-center gap-2">
+        <button class="scroll-arrow-btn" id="goalPrev" aria-label="Scroll left"><i class="bi bi-arrow-left"></i></button>
+        <button class="scroll-arrow-btn" id="goalNext" aria-label="Scroll right"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="goal-scroll" id="goalScroll" tabindex="0" aria-label="Scrollable list of stretching goals">
+      <div class="goal-card"><i class="bi bi-arrows-angle-expand"></i><h4>Mobility</h4><p>Build the range of motion your day-to-day demands.</p></div>
+      <div class="goal-card"><i class="bi bi-heart-pulse"></i><h4>Recovery</h4><p>Ease soreness and speed up muscle recovery post-training.</p></div>
+      <div class="goal-card"><i class="bi bi-bandaid"></i><h4>Pain Relief</h4><p>Gentle, targeted routines for chronic tightness and pain.</p></div>
+      <div class="goal-card"><i class="bi bi-arrows-fullscreen"></i><h4>Flexibility</h4><p>Long-term routines to steadily extend your range.</p></div>
+      <div class="goal-card"><i class="bi bi-lightning-charge"></i><h4>Pre-Workout</h4><p>Warm up properly and move into training injury-free.</p></div>
+      <div class="goal-card"><i class="bi bi-moon-stars"></i><h4>Post-Workout</h4><p>Cool down, release tension, and wind the body down.</p></div>
+    </div>
+    <p class="scroll-hint mt-2 d-lg-none"><i class="bi bi-arrow-left-right"></i> Swipe to explore</p>
+  </div>
+</section>
+
+<!-- ================= INSTRUCTORS ================= -->
+<section id="instructors" style="background:var(--paper-2);">
+  <div class="container container-x">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <span class="eyebrow mb-3 d-inline-flex">Learn From The Best</span>
+        <h2 class="display">Expert instructors.<br>Anytime, anywhere.</h2>
+        <p class="section-lede mt-3">Every routine is guided by an instructor who knows the anatomy behind the
+          stretch — proper form, safe alignment, and how to get the most from every session, on any device.</p>
+        <div class="d-flex align-items-center gap-3 mt-4">
+          <div class="avatar-stack">
+            <div class="av" style="background:var(--violet)">A</div>
+            <div class="av" style="background:#3f5c4a">M</div>
+            <div class="av" style="background:var(--ink)">R</div>
+            <div class="av" style="background:var(--yellow);color:var(--ink);">L</div>
+          </div>
+          <span class="mono" style="color:var(--text-muted)">+ A Growing Instructor Team</span>
+        </div>
+        <a href="#" class="btn-ghost-ink mt-4 d-inline-block">Meet the Stretch Team</a>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="media-wrap" style="margin-bottom:26px;">
+          <div class="media-frame" style="aspect-ratio:16/11;">
+            <img src="./images/mobility-practice.png" alt="A Stretch instructor coaching a client through a shoulder stretch" loading="lazy">
+          </div>
+          <div class="stat-overlap" style="right:-14px;bottom:-18px;">
+            <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+            <div><div class="n">Track</div><div class="l">Your progress</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="feature-row"><i class="bi bi-badge-cc"></i><div><h6 class="fw-bold">Guided Form Cues</h6><p>Every move, explained clearly.</p></div></div>
+          <div class="feature-row"><i class="bi bi-people"></i><div><h6 class="fw-bold">All Levels Welcome</h6><p>Beginner to advanced practice.</p></div></div>
+          <div class="feature-row"><i class="bi bi-phone"></i><div><h6 class="fw-bold">Any Device</h6><p>Phone, tablet or desktop.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STUDIOS ================= -->
+<section id="studios">
+  <div class="container container-x">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-7">
+        <span class="eyebrow mb-3 d-inline-flex">Visit Us In Dubai</span>
+        <h2 class="display">Our studios.</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 reveal">
+        <div class="studio-card">
+          <div class="idx">01</div>
+          <h3 class="fw-bold mt-2">Downtown Studio</h3>
+          <p class="mb-1" style="color:var(--text-muted)"><i class="bi bi-geo-alt me-2"></i>Ellington Properties R03, Ground Floor, Burj Khalifa Boulevard, Downtown Dubai</p>
+          <p class="mb-1" style="color:var(--text-muted)"><i class="bi bi-clock me-2"></i>Everyday · 08:00am – 08:00pm</p>
+          <p class="mb-3" style="color:var(--text-muted)"><i class="bi bi-telephone me-2"></i>+971 4 276 8333</p>
+          <a href="https://goo.gl/maps/UBzn7gm3RenhxYQA6" class="btn-ghost-ink">Get Directions</a>
+        </div>
+      </div>
+      <div class="col-md-6 reveal">
+        <div class="studio-card">
+          <div class="idx">02</div>
+          <h3 class="fw-bold mt-2">Marina Studio</h3>
+          <p class="mb-1" style="color:var(--text-muted)"><i class="bi bi-geo-alt me-2"></i>Unit R105, Marina Gate 2, Marina Walk, Dubai Marina</p>
+          <p class="mb-1" style="color:var(--text-muted)"><i class="bi bi-clock me-2"></i>Everyday · 07:30am – 09:00pm</p>
+          <p class="mb-3" style="color:var(--text-muted)"><i class="bi bi-telephone me-2"></i>+971 4 578 8843</p>
+          <a href="https://goo.gl/maps/K37pKZMtC31P2Lft5" class="btn-ghost-ink">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="background:var(--paper-2);">
+  <div class="container container-x">
+    <div class="row g-5">
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow mb-3 d-inline-flex">Good To Know</span>
+        <h2 class="display">Questions,<br>answered.</h2>
+        <p class="section-lede mt-3">Still curious? Reach out and the team will get back to you.</p>
+        <a href="#" class="btn-primary-x mt-3 d-inline-flex">Contact Us <i class="bi bi-arrow-up-right"></i></a>
+        <div class="d-none mt-5">
+          <div class="faq-visual">
+            <img src="https://picsum.photos/seed/stretchfaq/400/400" alt="" role="presentation">
+            <div class="center"><span class="n">5</span><span class="l">Quick Answers</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="accordion accordion-x" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="true" aria-controls="f1">Do I need prior experience to follow the videos?</button></h3>
+            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Not at all. Our videos cater to every fitness level, from complete beginners to experienced practitioners, with detailed guidance on who each routine suits best.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">How often should I practice stretching?</button></h3>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">It depends on your goals — daily stretching helps maintain flexibility and mobility, while chronic pain or recovery goals may call for a more frequent, specialized routine.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">Can I watch on my phone or tablet?</button></h3>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes — the full library works across phone, tablet and desktop. All you need is an internet connection to start your practice, wherever you are.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Are the videos suitable for all ages?</button></h3>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Our routines are designed for all ages, from children to seniors. We recommend checking with a healthcare professional first if you have any pre-existing conditions.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">How do I track my progress?</button></h3>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Set personal goals, monitor your flexibility over time, and share milestones with the community — regular practice is where the real improvement shows up.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section-tight">
+  <div class="container container-x">
+    <div class="cta-band reveal">
+      <img src="./images/stretch-community-banner.png" alt="" role="presentation">
+      <div class="row align-items-center cta-inner">
+        <div class="col-lg-8">
+          <h2 class="display">Join the stretching community.</h2>
+          <p class="mt-2 mb-0" style="color:rgba(255,255,255,.8);max-width:520px;">More than a video library — a community of people choosing freedom of movement, together.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="#find" class="btn-yellow">Start Stretching <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container container-x">
+    <div class="row g-4 pb-5">
+      <div class="col-lg-4">
+        <span class="navbar-brand-x d-inline-block mb-3">Stretch<span class="text-yellow">.</span></span>
+        <p style="color:rgba(255,255,255,.55);max-width:280px;">Dubai's original 360° Stretching Studio, bringing free expert-led stretching videos to everyone, everywhere.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="https://www.youtube.com/@stretch" class="social-circ" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.tiktok.com/@stretch" class="social-circ" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="https://ae.linkedin.com/company/stretchdotcom" class="social-circ" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://www.facebook.com/stretch.comdubai/" class="social-circ" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Our Studio</h6>
+        <a href="#" class="flink">Class Schedule</a><a href="#" class="flink">About Us</a><a href="#" class="flink">Our Services</a><a href="#" class="flink">Fees &amp; Packages</a><a href="#" class="flink">Stretch Blog</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Support</h6>
+        <a href="#" class="flink">Contact Us</a><a href="#faq" class="flink">FAQs</a><a href="#" class="flink">Careers</a><a href="#" class="flink">Private Events</a><a href="#" class="flink">Privacy Policy</a>
+      </div>
+      <div class="col-lg-4">
+        <h6>Stay Loose</h6>
+        <p style="color:rgba(255,255,255,.55);">Get one stretch tip a week. No spam, just mobility.</p>
+        <form class="d-flex gap-2" onsubmit="return false;">
+          <label for="footerEmail" class="visually-hidden">Email address</label>
+          <input type="email" id="footerEmail" class="form-control" placeholder="you@email.com">
+          <button class="btn-primary-x" style="white-space:nowrap;">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4" style="border-top:1px solid var(--line-lt);">
+      <small style="color:rgba(255,255,255,.45);">© 2026 Stretch.com — Redesign concept. All rights reserved.</small>
+      <small style="color:rgba(255,255,255,.45);">Made with intent, one stretch at a time.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .band').forEach(el => io.observe(el));
+
+  // Active nav-link tracking
+  const navSpy = document.querySelectorAll('section[id], header[id]');
+  const navLinkEls = document.querySelectorAll('.nav-link-x');
+  const spyIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinkEls.forEach(l => l.classList.toggle('active', l.dataset.nav === e.target.id));
+      }
+    });
+  }, { threshold: 0, rootMargin: '-45% 0px -50% 0px' });
+  navSpy.forEach(s => spyIO.observe(s));
+
+  // Filter pills
+  const pills = document.querySelectorAll('.pill');
+  const cards = document.querySelectorAll('.card-item');
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
+      pill.classList.add('active'); pill.setAttribute('aria-pressed', 'true');
+      const filter = pill.dataset.filter;
+      cards.forEach(card => {
+        const show = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Method tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Goal horizontal scroll arrows
+  const goalScroll = document.getElementById('goalScroll');
+  document.getElementById('goalPrev')?.addEventListener('click', () => goalScroll.scrollBy({ left: -260, behavior: 'smooth' }));
+  document.getElementById('goalNext')?.addEventListener('click', () => goalScroll.scrollBy({ left: 260, behavior: 'smooth' }));
+</script>
+</body>
+</html>
